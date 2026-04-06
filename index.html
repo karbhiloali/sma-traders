@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMA TRADERS | Elite Dropshipping</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { background-color: #050505; color: #ffffff; }
+        .glass { 
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .neon-border:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #fff, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="font-sans">
+
+    <nav class="sticky top-0 z-50 glass py-4 px-10 flex justify-between items-center">
+        <h1 class="text-3xl font-black tracking-tighter gradient-text">SMA TRADERS</h1>
+        <div class="hidden md:flex gap-8 text-xs font-bold tracking-widest text-gray-400">
+            <a href="#shop" class="hover:text-blue-500 transition">COLLECTION</a>
+            <a href="#contact" class="hover:text-blue-500 transition">CONTACT</a>
+        </div>
+        <a href="tel:03218706969" class="bg-blue-600 hover:bg-blue-700 px-5 py-2 rounded-full text-xs font-bold transition">ORDER NOW</a>
+    </nav>
+
+    <section class="py-32 px-6 text-center">
+        <span class="text-blue-500 font-bold tracking-[0.3em] text-sm mb-4 block">EST. 2026</span>
+        <h2 class="text-7xl font-black mb-6 tracking-tight">STREET. GAMING. <br><span class="gradient-text">GEAR.</span></h2>
+        <p class="text-gray-400 max-w-xl mx-auto text-lg">High-performance dropshipping for the modern enthusiast. 7 items, zero compromises.</p>
+    </section>
+
+    <main id="shop" class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pb-32">
+        
+        <script>
+            const products = [
+                { name: "Oversized Stealth Tee", cat: "Clothes", price: "2,500", img: "assets/tshirt.jpg" },
+                { name: "Python Coding Masterclass", cat: "Books", price: "1,800", img: "assets/book.jpg" },
+                { name: "Cyberpunk High-Tops", cat: "Shoes", price: "5,500", img: "assets/shoes.jpg" },
+                { name: "RGB LED Bike Kit", cat: "Bike Accessories", price: "1,200", img: "assets/bike1.jpg" },
+                { name: "Carbon Bike Lock", cat: "Bike Accessories", price: "950", img: "assets/bike2.jpg" },
+                { name: "Mechanical 60% Keyboard", cat: "Gaming Products", price: "4,500", img: "assets/gaming1.jpg" },
+                { name: "16k DPI Gaming Mouse", cat: "Gaming Products", price: "3,200", img: "assets/gaming2.jpg" }
+            ];
+
+            document.write(products.map(p => `
+                <div class="glass neon-border rounded-3xl p-6 transition-all duration-500 group">
+                    <div class="h-64 bg-zinc-900 rounded-2xl mb-6 overflow-hidden">
+                        <img src="${p.img}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 opacity-80 group-hover:opacity-100">
+                    </div>
+                    <p class="text-blue-500 text-xs font-bold mb-1 uppercase tracking-widest">${p.cat}</p>
+                    <h3 class="text-xl font-bold mb-4">${p.name}</h3>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-black">Rs. ${p.price}</span>
+                        <button onclick="sendOrder('${p.name}')" class="bg-white text-black p-3 rounded-xl hover:bg-blue-500 hover:text-white transition">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join(''));
+
+            function sendOrder(name) {
+                const url = `https://wa.me/923218706969?text=${encodeURIComponent("I want to buy the " + name + " from SMA Traders")}`;
+                window.open(url, '_blank');
+            }
+        </script>
+    </main>
+
+    <footer id="contact" class="border-t border-zinc-900 py-20 px-10 glass">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-10">
+            <div class="text-left">
+                <h2 class="text-4xl font-black mb-2 italic">SMA TRADERS</h2>
+                <p class="text-gray-500">Premium Curated Imports</p>
+            </div>
+            <div class="flex gap-10">
+                <a href="https://instagram.com/smatraderss" class="text-2xl hover:text-pink-500 transition"><i class="fa-brands fa-instagram"></i></a>
+                <a href="tel:03218706969" class="text-2xl hover:text-green-500 transition"><i class="fa-solid fa-phone"></i></a>
+                <a href="https://wa.me/923218706969" class="text-2xl hover:text-blue-400 transition"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <p class="mt-20 text-center text-zinc-700 text-xs tracking-widest uppercase font-bold">Rawalpindi // Islamabad // 2026</p>
+    </footer>
+
+</body>
+</html>
